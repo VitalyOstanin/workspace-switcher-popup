@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.workspace-switcher-popup"
+          path="/org/gnome/shell/extensions/workspace-switcher-popup/">
+    <key name="display-time-ms" type="i">
+      <default>600</default>
+      <range min="0" max="2000"/>
+      <summary>Workspace switcher popup on-screen time (ms)</summary>
+      <description>
+        How long the workspace switcher popup stays on screen, in
+        milliseconds. The default 600 matches the stock GNOME
+        DISPLAY_TIMEOUT. 0 hides the popup entirely.
+      </description>
+    </key>
+  </schema>
+</schemalist>

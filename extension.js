@@ -14,18 +14,10 @@ export default class WorkspaceSwitcherPopupExtension extends Extension {
 
     const settings = this._settings;
 
-    // gnome-shell creates a fresh WorkspaceSwitcherPopup on every workspace
-    // switch and calls display() to show it; display() also schedules the
-    // popup's own removal after the hard-coded DISPLAY_TIMEOUT (600 ms). We
-    // override display() to honour the configured on-screen time:
-    //   - time <= 0: never show the popup, destroy it immediately;
-    //   - time > 0: let the original display() show it, then replace its
-    //     removal timeout with one of the configured duration.
-    // The popup's _onDestroy clears this._timeoutId, so reusing that field
-    // keeps the upstream cleanup path intact and avoids leaking a source.
-    // Setting is read on each call, so changes apply without a reload.
-    // InjectionManager is used (instead of a manual prototype swap) so the
-    // override is tracked and removed correctly in disable().
+    // Override display() to honour the configured on-screen time instead of
+    // the upstream hard-coded DISPLAY_TIMEOUT. Reusing this._timeoutId keeps the
+    // popup's own _onDestroy cleanup intact and avoids leaking a source.
+    // InjectionManager tracks the override so disable() removes it cleanly.
     this._injectionManager.overrideMethod(
       WorkspaceSwitcherPopup.WorkspaceSwitcherPopup.prototype,
       "display",
@@ -40,11 +32,8 @@ export default class WorkspaceSwitcherPopupExtension extends Extension {
 
           originalDisplay.call(this, activeWorkspaceIndex);
 
-          // originalDisplay schedules the popup's own removal via
-          // this._timeoutId. Its presence means the popup is shown and alive;
-          // absence means the original did not display it (or already tore it
-          // down), so we must not attach our own timeout to a possibly
-          // already-destroyed object.
+          // No _timeoutId means originalDisplay did not show the popup (or
+          // already destroyed it); do not attach a timeout to a dead object.
           if (!this._timeoutId) return;
 
           GLib.source_remove(this._timeoutId);
@@ -62,8 +51,7 @@ export default class WorkspaceSwitcherPopupExtension extends Extension {
   }
 
   disable() {
-    // InjectionManager.clear() restores the original method, leaving no trace
-    // when disabled (also required by the lock-screen session mode rules).
+    // Restore the original method; required to leave no trace when disabled.
     this._injectionManager.clear();
     this._injectionManager = null;
     this._settings = null;

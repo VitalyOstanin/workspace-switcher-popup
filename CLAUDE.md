@@ -5,7 +5,7 @@ Guidance for AI agents and contributors working on this extension.
 ## Table of Contents
 
 - [Project overview](#project-overview)
-- [Hard constraint: GNOME 45-50](#hard-constraint-gnome-45-50)
+- [Hard constraint: GNOME 45-51](#hard-constraint-gnome-45-51)
 - [API surface used](#api-surface-used)
 - [Procedure: verify against a GNOME version](#procedure-verify-against-a-gnome-version)
 - [Procedure: add support for a new GNOME version](#procedure-add-support-for-a-new-gnome-version)
@@ -20,9 +20,9 @@ switcher popup configurable. The rationale (why override `display()` and why a
 single integer setting with `0` meaning "hidden") is recorded in
 [docs/ADR](docs/ADR). Read the ADRs before changing the override or the setting.
 
-## Hard constraint: GNOME 45-50
+## Hard constraint: GNOME 45-51
 
-`metadata.json` declares `shell-version` 45 through 50. Every change MUST keep
+`metadata.json` declares `shell-version` 45 through 51. Every change MUST keep
 the extension working across all of them. GNOME's API is not stable across major
 versions, so any use of a Shell/GLib symbol must be verified against each
 declared version (see the procedure below). Do not assume a method or field

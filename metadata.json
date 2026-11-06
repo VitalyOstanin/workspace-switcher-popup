@@ -2,7 +2,7 @@
   "uuid": "workspace-switcher-popup@VitalyOstanin",
   "name": "Workspace Switcher Popup",
   "description": "Controls the on-screen time of the GNOME workspace switcher popup (the row of dots shown when switching workspaces). A single setting sets the display time in milliseconds; 0 hides the popup entirely.",
-  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "settings-schema": "org.gnome.shell.extensions.workspace-switcher-popup",
   "url": "https://github.com/VitalyOstanin/workspace-switcher-popup",
   "version-name": "1.0"

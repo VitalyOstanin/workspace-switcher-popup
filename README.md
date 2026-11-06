@@ -53,7 +53,7 @@ gnome-extensions prefs workspace-switcher-popup@VitalyOstanin
 
 ## Compatibility
 
-GNOME Shell 45-50.
+GNOME Shell 45-51.
 
 The override targets `WorkspaceSwitcherPopup.prototype.display` and reuses the
 popup's `this._timeoutId` field; both are verified present and unchanged across
